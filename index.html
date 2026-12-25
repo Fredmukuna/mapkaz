@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapalo Kazembe — Robotics engineer</title>
+  <meta name="description" content="Portfolio of Mapalo Kazembe, robotics engineer. Autonomous robots, embedded systems and machine vision.">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a href="#top" class="wordmark" aria-label="Mapalo Kazembe, home">Mapalo Kazembe</a>
+    <nav aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#parts">Skills</a></li>
+        <li><a href="#log">Experience</a></li>
+        <li><a href="#contact" class="nav-cta">Work with Mapalo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: name + live robot arm -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <h1>Mapalo Kazembe</h1>
+        <p class="lede">Robotics engineer. I design, wire and program machines that leave the lab and do real work.</p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="#projects">See projects</a>
+          <a class="btn btn-line" href="#contact">Email Mapalo</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Focus</dt><dd>Autonomous robots, embedded control, machine vision</dd></div>
+          <div><dt>Based in</dt><dd id="fact-location"></dd></div>
+          <div><dt>Status</dt><dd id="fact-status"></dd></div>
+        </dl>
+      </div>
+
+      <figure class="sheet" aria-labelledby="arm-caption">
+        <svg id="arm" viewBox="0 0 640 520" role="img" aria-label="Interactive two-link robot arm. Move the pointer over it to drive the arm, click to open or close the gripper.">
+          <defs>
+            <pattern id="minor" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="0.6"/>
+            </pattern>
+            <pattern id="major" width="100" height="100" patternUnits="userSpaceOnUse">
+              <rect width="100" height="100" fill="url(#minor)"/>
+              <path d="M100 0H0V100" fill="none" stroke="var(--grid-strong)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="640" height="520" fill="url(#major)"/>
+          <circle id="reach" cx="200" cy="430" r="370" fill="none" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="4 6" opacity=".5"/>
+          <g id="angle-mark"></g>
+          <g id="target" opacity="0">
+            <circle r="10" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+            <path d="M-18 0H-6M6 0H18M0 -18V-6M0 6V18" stroke="var(--ink)" stroke-width="1.2"/>
+          </g>
+          <!-- base -->
+          <rect x="140" y="450" width="120" height="22" rx="3" fill="var(--ink)"/>
+          <rect x="120" y="472" width="160" height="10" fill="var(--ink)"/>
+          <path d="M160 450 L175 425 H225 L240 450Z" fill="var(--ink)"/>
+          <!-- links (positions set in JS) -->
+          <line id="l1o" stroke="var(--ink)" stroke-width="36" stroke-linecap="round"/>
+          <line id="l1i" stroke="var(--yellow)" stroke-width="28" stroke-linecap="round"/>
+          <line id="l2o" stroke="var(--ink)" stroke-width="28" stroke-linecap="round"/>
+          <line id="l2i" stroke="var(--yellow)" stroke-width="20" stroke-linecap="round"/>
+          <g id="grip">
+            <rect x="-4" y="-16" width="22" height="32" rx="3" fill="var(--ink)"/>
+            <path id="f1" d="M16 -12 L44 -12 L44 -4 L16 -4Z" fill="var(--ink)"/>
+            <path id="f2" d="M16 4 L44 4 L44 12 L16 12Z" fill="var(--ink)"/>
+          </g>
+          <circle id="j0" r="16" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="5"/>
+          <circle id="j1" r="12" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="5"/>
+        </svg>
+
+        <!-- Title block, as on an engineering drawing -->
+        <figcaption class="title-block" id="arm-caption">
+          <div class="tb-cell tb-wide"><span>Drawing</span>Two-link arm, live</div>
+          <div class="tb-cell"><span>Shoulder</span><output id="o-t1">0°</output></div>
+          <div class="tb-cell"><span>Elbow</span><output id="o-t2">0°</output></div>
+          <div class="tb-cell"><span>Reach</span><output id="o-r">0 mm</output></div>
+          <div class="tb-cell"><span>Gripper</span><output id="o-g">Open</output></div>
+          <div class="tb-cell tb-wide tb-hint" id="arm-hint">Move your pointer over the drawing to drive the arm. Click to grip.</div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Projects: index + live preview + case study drawer -->
+    <section class="block" id="projects" aria-labelledby="projects-h">
+      <div class="block-head">
+        <h2 id="projects-h">Selected projects</h2>
+        <div class="filter" role="group" aria-label="Filter projects by field" id="filter"></div>
+      </div>
+      <div class="projects">
+        <ol class="index" id="index"></ol>
+        <aside class="preview" aria-hidden="true">
+          <div class="preview-art" id="preview-art"></div>
+          <p class="preview-text" id="preview-text"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Skills as a parts list -->
+    <section class="block" id="parts" aria-labelledby="parts-h">
+      <div class="block-head">
+        <h2 id="parts-h">Parts list</h2>
+        <p class="block-note">What goes into a build, and the tools Mapalo uses for each part.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="parts">
+          <thead><tr><th scope="col">Item</th><th scope="col">Part</th><th scope="col">Tools and methods</th></tr></thead>
+          <tbody id="parts-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Experience as a timeline -->
+    <section class="block" id="log" aria-labelledby="log-h">
+      <div class="block-head">
+        <h2 id="log-h">Experience and education</h2>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- Contact -->
+    <section class="block contact" id="contact" aria-labelledby="contact-h">
+      <div class="contact-main">
+        <h2 id="contact-h">Have a machine that needs building?</h2>
+        <p class="block-note">Prototypes, research robots, automation, or a robotics workshop for your school. Mapalo usually replies within two working days.</p>
+        <div class="email-row">
+          <a class="email" id="email-link" href="#"></a>
+          <button class="btn btn-line btn-sm" id="copy-email" type="button">Copy email</button>
+        </div>
+        <ul class="links" id="links"></ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="err" id="e-email" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-msg">What are you building?</label>
+          <textarea id="f-msg" name="message" rows="5" required aria-describedby="e-msg"></textarea>
+          <p class="err" id="e-msg" aria-live="polite"></p>
+        </div>
+        <button class="btn btn-ink" type="submit">Send message</button>
+        <p class="form-status" id="form-status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> Mapalo Kazembe</span>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <!-- Case study drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+    <button class="drawer-close btn btn-line btn-sm" id="d-close" type="button">Close</button>
+    <div class="drawer-art" id="d-art"></div>
+    <p class="drawer-meta" id="d-meta"></p>
+    <h3 id="d-title"></h3>
+    <dl class="case">
+      <div><dt>The problem</dt><dd id="d-problem"></dd></div>
+      <div><dt>The build</dt><dd id="d-build"></dd></div>
+      <div><dt>The result</dt><dd id="d-result"></dd></div>
+    </dl>
+    <ul class="tags" id="d-tags"></ul>
+    <div class="drawer-nav">
+      <button class="btn btn-line btn-sm" id="d-prev" type="button">Previous project</button>
+      <button class="btn btn-line btn-sm" id="d-next" type="button">Next project</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/arm.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
