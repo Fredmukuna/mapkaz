@@ -63,7 +63,7 @@
     mark.innerHTML =
       `<path d="M${BASE.x} ${BASE.y} H${BASE.x + r + 26}" stroke="var(--ink-2)" stroke-width="1" stroke-dasharray="3 4"/>` +
       `<path d="M${BASE.x + r} ${BASE.y} A${r} ${r} 0 ${large} ${sweep} ${ax} ${ay}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>` +
-      `<text x="${BASE.x + (r + 22) * Math.cos(mid)}" y="${BASE.y + (r + 22) * Math.sin(mid) + 4}" font-size="13" fill="var(--ink)" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic">θ1</text>`;
+      `<text x="${BASE.x + (r + 22) * Math.cos(mid)}" y="${BASE.y + (r + 22) * Math.sin(mid) + 4}" font-size="13" fill="var(--ink)" text-anchor="middle" font-family="Archivo, Arial, sans-serif">θ1</text>`;
 
     const t1 = Math.round((shoulderUp * 180) / Math.PI);
     const t2 = Math.round((-a2 * 180) / Math.PI);
