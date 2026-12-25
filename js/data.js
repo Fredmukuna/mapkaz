@@ -75,6 +75,17 @@ const ART = {
   </svg>`,
 };
 
+/* "What I build" list. field must match one of FIELDS so a click can filter the projects. */
+const SERVICES = [
+  { label: "Autonomous robots", field: "Autonomous" },
+  { label: "Machine vision",    field: "Machine vision" },
+  { label: "Embedded systems",  field: "Embedded" },
+  { label: "Robotics education", field: "Education" },
+];
+
+/* The statement in the cocoa band */
+const STATEMENT = "I build robots for farms, factories and classrooms";
+
 const FIELDS = ["All", "Autonomous", "Machine vision", "Embedded", "Education"];
 
 const PROJECTS = [

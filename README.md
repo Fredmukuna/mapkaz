@@ -2,7 +2,7 @@
 
 A one-page portfolio (MVP) for Mapalo Kazembe. Plain HTML, CSS and JavaScript, with no build step and nothing to install.
 
-The design uses a deep espresso background (`#1A1411`), warm white text (`#FFFBFA`) and a large high-contrast serif (Gloock, with Newsreader for body text), with brass used only on the machines. Its centrepiece is a live two-link robot arm in the hero: it follows your pointer using inverse kinematics, shows its joint angles in a drawing title block, and grips when you click.
+The design uses a deep espresso background (`#1A1411`), warm white text (`#FFFBFA`) and a large high-contrast serif (Gloock, with Newsreader for body text), with brass used only on the machines. A cream `#F8F2EF` services section and a cocoa `#604944` statement band use the condensed Anton face. Its centrepiece is a live two-link robot arm in the hero: it follows your pointer using inverse kinematics, shows its joint angles in a drawing title block, and grips when you click.
 
 ## Run it locally
 
@@ -18,7 +18,7 @@ Then open http://localhost:8081.
 
 ## Edit the content
 
-All the text lives in **`js/data.js`**: profile, email, links, projects, parts list (skills) and timeline.
+All the text lives in **`js/data.js`**: profile, email, links, the "What I build" list and band statement, projects, parts list (skills) and timeline.
 
 > ⚠️ The projects, dates, employers, email and links in `js/data.js` are **sample content**. Replace them with Mapalo's real details before sharing the site.
 
@@ -29,7 +29,7 @@ To add a project, copy one entry in `PROJECTS`. Set `art` to one of the drawings
 ```
 index.html            page structure
 css/style.css         all styles (colour and type tokens at the top)
-fonts/                Gloock and Newsreader (SIL Open Font License)
+fonts/                Gloock, Newsreader and Anton (SIL Open Font License)
 js/data.js            content: edit this
 js/arm.js             interactive robot arm
 js/main.js            rendering, filters, case-study drawer, contact form

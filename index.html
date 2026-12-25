@@ -7,6 +7,7 @@
   <meta name="description" content="Portfolio of Mapalo Kazembe, robotics engineer. Autonomous robots, embedded systems and machine vision.">
   <link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -21,6 +22,7 @@
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <ul id="nav-list">
         <li><a href="#top" class="is-current">Home</a></li>
+        <li><a href="#build">Services</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#parts">Skills</a></li>
         <li><a href="#log">Experience</a></li>
@@ -94,7 +96,27 @@
       </figure>
     </section>
 
-    <!-- Projects: index + live preview + case study drawer -->
+
+    <!-- What I build: cream section with a condensed list -->
+    <section class="cream" id="build" aria-labelledby="build-h">
+      <div class="cream-inner">
+        <div class="cream-intro">
+          <h2 id="build-h">What I build</h2>
+          <p>From a first sketch to a working machine. Pick an area to see the projects behind it.</p>
+        </div>
+        <ul class="big-list" id="big-list"></ul>
+      </div>
+    </section>
+
+    <!-- Statement band -->
+    <section class="band" aria-label="What Mapalo does">
+      <div class="band-inner">
+        <p class="band-line" id="band-line"></p>
+        <a class="band-btn" href="#contact">Start a project</a>
+      </div>
+    </section>
+
+    <!-- Projects: grid + case study drawer -->
     <section class="block" id="projects" aria-labelledby="projects-h">
       <div class="block-head">
         <h2 id="projects-h" class="display">Recent projects</h2>

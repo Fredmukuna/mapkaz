@@ -47,6 +47,22 @@
     $("#grid-empty").hidden = shown > 0;
   });
 
+  /* ---------- What I build ---------- */
+  $("#band-line").textContent = STATEMENT;
+  $("#big-list").innerHTML = SERVICES.map((sv) => {
+    const n = PROJECTS.filter((p) => p.field === sv.field).length;
+    return `<li><button type="button" data-field="${esc(sv.field)}">
+      <span class="big-label">${esc(sv.label)}</span>
+      <span class="big-count">${n} ${n === 1 ? "project" : "projects"}</span>
+    </button></li>`;
+  }).join("");
+  $("#big-list").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const target = [...filter.querySelectorAll("button")].find((x) => x.textContent === b.dataset.field);
+    if (target) target.click();
+    document.getElementById("projects").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+
   /* ---------- Case study drawer ---------- */
   const drawer = $("#drawer"), scrim = $("#scrim");
   let current = 0, opener = null;
