@@ -21,26 +21,16 @@
   }
 
   /* ---------- Projects ---------- */
-  const index = $("#index");
-  index.innerHTML = PROJECTS.map((p, i) => `
+  const grid = $("#grid");
+  grid.innerHTML = PROJECTS.map((p, i) => `
     <li data-field="${esc(p.field)}">
-      <button type="button" data-i="${i}" aria-haspopup="dialog">
-        <span class="yr">${esc(p.year)}</span>
-        <span class="nm">${esc(p.name)}</span>
-        <span class="fd">${esc(p.field)}</span>
+      <button type="button" class="card" data-i="${i}" aria-haspopup="dialog">
+        <span class="card-art">${ART[p.art]}</span>
+        <span class="card-name">${esc(p.name)}</span>
+        <span class="card-meta">${esc(p.field)}, ${esc(p.year)}</span>
       </button>
-    </li>`).join("") + `<li class="index-empty" hidden>No projects in this field yet.</li>`;
-
-  function showPreview(i) {
-    const p = PROJECTS[i];
-    $("#preview-art").innerHTML = ART[p.art];
-    $("#preview-text").textContent = p.summary;
-    index.querySelectorAll("button").forEach((b) => b.classList.toggle("is-active", +b.dataset.i === i));
-  }
-  index.addEventListener("pointerover", (e) => { const b = e.target.closest("button"); if (b) showPreview(+b.dataset.i); });
-  index.addEventListener("focusin", (e) => { const b = e.target.closest("button"); if (b) showPreview(+b.dataset.i); });
-  index.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openDrawer(+b.dataset.i, b); });
-  showPreview(0);
+    </li>`).join("");
+  grid.addEventListener("click", (e) => { const b = e.target.closest(".card"); if (b) openDrawer(+b.dataset.i, b); });
 
   /* Filter */
   const filter = $("#filter");
@@ -49,14 +39,12 @@
     const b = e.target.closest("button"); if (!b) return;
     filter.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     const f = b.textContent;
-    let first = -1, shown = 0;
-    index.querySelectorAll("li[data-field]").forEach((li) => {
+    let shown = 0;
+    grid.querySelectorAll("li").forEach((li) => {
       const show = f === "All" || li.dataset.field === f;
-      li.hidden = !show;
-      if (show) { shown++; if (first < 0) first = +li.querySelector("button").dataset.i; }
+      li.hidden = !show; if (show) shown++;
     });
-    $(".index-empty", index).hidden = shown > 0;
-    if (first >= 0) showPreview(first);
+    $("#grid-empty").hidden = shown > 0;
   });
 
   /* ---------- Case study drawer ---------- */
@@ -148,6 +136,16 @@
     window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
     $("#form-status").textContent = "Your email app should open with the message ready to send.";
   });
+
+  /* ---------- Current section in nav ---------- */
+  const navLinks = [...document.querySelectorAll("#nav-list a:not(.nav-cta)")];
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  function markCurrent() {
+    let cur = sections[0];
+    sections.forEach((sec) => { if (sec.getBoundingClientRect().top < window.innerHeight * 0.35) cur = sec; });
+    navLinks.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === "#" + cur.id));
+  }
+  addEventListener("scroll", markCurrent, { passive: true }); markCurrent();
 
   /* ---------- Mobile nav ---------- */
   const toggle = $(".nav-toggle"), list = $("#nav-list");

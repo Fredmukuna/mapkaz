@@ -17,9 +17,9 @@ const PROFILE = {
 };
 
 /* Line drawings for each project, in the same style as the hero arm.
-   S = ink stroke, Y = robot yellow. */
+   S = line stroke, Y = brass fill. */
 const S = 'stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"';
-const Y = 'fill="var(--yellow)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"';
+const Y = 'fill="var(--brass)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"';
 
 const ART = {
   rover: `<svg viewBox="0 0 200 140" aria-hidden="true">
@@ -34,9 +34,9 @@ const ART = {
   arm: `<svg viewBox="0 0 200 140" aria-hidden="true">
     <path d="M30 124h80" ${S}/><path d="M48 124 L56 108h28l8 16" fill="var(--ink)"/>
     <path d="M70 108 L96 58" stroke="var(--ink)" stroke-width="16" stroke-linecap="round"/>
-    <path d="M70 108 L96 58" stroke="var(--yellow)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M70 108 L96 58" stroke="var(--brass)" stroke-width="10" stroke-linecap="round"/>
     <path d="M96 58 L142 50" stroke="var(--ink)" stroke-width="13" stroke-linecap="round"/>
-    <path d="M96 58 L142 50" stroke="var(--yellow)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M96 58 L142 50" stroke="var(--brass)" stroke-width="7" stroke-linecap="round"/>
     <circle cx="96" cy="58" r="7" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="3"/>
     <path d="M146 44 L160 44 M146 56 L160 56" ${S}/>
     <rect x="150" y="92" width="20" height="20" ${S}/><rect x="176" y="92" width="14" height="20" ${Y}/>
@@ -70,7 +70,7 @@ const ART = {
   kit: `<svg viewBox="0 0 200 140" aria-hidden="true">
     <path d="M100 18 L156 46 V100 L100 128 L44 100 V46Z" ${S}/>
     <path d="M100 74 L156 46 M100 74V128 M100 74 L44 46" ${S}/>
-    <path d="M100 74 L156 46 V100 L100 128Z" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100 74 L156 46 V100 L100 128Z" fill="var(--brass)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
     <circle cx="72" cy="80" r="6" ${S}/><circle cx="72" cy="104" r="3" fill="var(--ink)"/>
   </svg>`,
 };

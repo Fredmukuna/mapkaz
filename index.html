@@ -5,17 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mapalo Kazembe — Robotics engineer</title>
   <meta name="description" content="Portfolio of Mapalo Kazembe, robotics engineer. Autonomous robots, embedded systems and machine vision.">
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <a href="#top" class="wordmark" aria-label="Mapalo Kazembe, home">Mapalo Kazembe</a>
+    <a href="#top" class="wordmark" aria-label="Mapalo Kazembe, home">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44V22a16 16 0 0 1 32 0v22" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 44V24a8 8 0 0 1 16 0v20" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="2.6" fill="currentColor"/></svg>
+      <span>Mapalo Kazembe</span>
+    </a>
     <nav aria-label="Main">
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <ul id="nav-list">
+        <li><a href="#top" class="is-current">Home</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#parts">Skills</a></li>
         <li><a href="#log">Experience</a></li>
@@ -27,8 +32,8 @@
   <main id="main">
     <!-- Hero: name + live robot arm -->
     <section class="hero" id="top">
+      <h1 class="display">Mapalo Kazembe</h1>
       <div class="hero-text">
-        <h1>Mapalo Kazembe</h1>
         <p class="lede">Robotics engineer. I design, wire and program machines that leave the lab and do real work.</p>
         <div class="hero-actions">
           <a class="btn btn-ink" href="#projects">See projects</a>
@@ -65,9 +70,9 @@
           <path d="M160 450 L175 425 H225 L240 450Z" fill="var(--ink)"/>
           <!-- links (positions set in JS) -->
           <line id="l1o" stroke="var(--ink)" stroke-width="36" stroke-linecap="round"/>
-          <line id="l1i" stroke="var(--yellow)" stroke-width="28" stroke-linecap="round"/>
+          <line id="l1i" stroke="var(--brass)" stroke-width="28" stroke-linecap="round"/>
           <line id="l2o" stroke="var(--ink)" stroke-width="28" stroke-linecap="round"/>
-          <line id="l2i" stroke="var(--yellow)" stroke-width="20" stroke-linecap="round"/>
+          <line id="l2i" stroke="var(--brass)" stroke-width="20" stroke-linecap="round"/>
           <g id="grip">
             <rect x="-4" y="-16" width="22" height="32" rx="3" fill="var(--ink)"/>
             <path id="f1" d="M16 -12 L44 -12 L44 -4 L16 -4Z" fill="var(--ink)"/>
@@ -92,16 +97,11 @@
     <!-- Projects: index + live preview + case study drawer -->
     <section class="block" id="projects" aria-labelledby="projects-h">
       <div class="block-head">
-        <h2 id="projects-h">Selected projects</h2>
+        <h2 id="projects-h" class="display">Recent projects</h2>
         <div class="filter" role="group" aria-label="Filter projects by field" id="filter"></div>
       </div>
-      <div class="projects">
-        <ol class="index" id="index"></ol>
-        <aside class="preview" aria-hidden="true">
-          <div class="preview-art" id="preview-art"></div>
-          <p class="preview-text" id="preview-text"></p>
-        </aside>
-      </div>
+      <ul class="grid" id="grid"></ul>
+      <p class="grid-empty" id="grid-empty" hidden>No projects in this field yet.</p>
     </section>
 
     <!-- Skills as a parts list -->
