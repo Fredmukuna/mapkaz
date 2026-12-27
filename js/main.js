@@ -21,16 +21,37 @@
   }
 
   /* ---------- Projects ---------- */
+  const canHover = matchMedia("(hover: hover)").matches;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const meta = (p) => [p.field, p.year, p.clips.length > 1 ? `${p.clips.length} clips` : ""].filter(Boolean).join(", ");
+
   const grid = $("#grid");
   grid.innerHTML = PROJECTS.map((p, i) => `
     <li data-field="${esc(p.field)}">
       <button type="button" class="card" data-i="${i}" aria-haspopup="dialog">
-        <span class="card-art">${ART[p.art]}</span>
+        <span class="card-art">
+          <img src="${esc(p.clips[0].poster)}" alt="" loading="lazy">
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${esc(p.clips[0].src)}"></video>
+          <span class="play-badge" aria-hidden="true">Watch</span>
+        </span>
         <span class="card-name">${esc(p.name)}</span>
-        <span class="card-meta">${esc(p.field)}, ${esc(p.year)}</span>
+        <span class="card-meta">${esc(meta(p))}</span>
       </button>
     </li>`).join("");
   grid.addEventListener("click", (e) => { const b = e.target.closest(".card"); if (b) openDrawer(+b.dataset.i, b); });
+
+  /* On hover, the card plays its first clip silently (desktop only, not with reduced motion) */
+  if (canHover && !reduceMotion) {
+    grid.querySelectorAll(".card").forEach((card) => {
+      const v = card.querySelector("video");
+      const start = () => { if (!v.src) v.src = v.dataset.src; v.play().then(() => card.classList.add("is-playing")).catch(() => {}); };
+      const stop = () => { v.pause(); card.classList.remove("is-playing"); };
+      card.addEventListener("pointerenter", start);
+      card.addEventListener("pointerleave", stop);
+      card.addEventListener("focus", start);
+      card.addEventListener("blur", stop);
+    });
+  }
 
   /* Filter */
   const filter = $("#filter");
@@ -67,17 +88,35 @@
   const drawer = $("#drawer"), scrim = $("#scrim");
   let current = 0, opener = null;
 
+  const dVideo = $("#d-video");
+  function showClip(p, c) {
+    const clip = p.clips[c];
+    dVideo.poster = clip.poster;
+    dVideo.src = clip.src;
+    dVideo.setAttribute("aria-label", `${p.name}, clip ${c + 1} of ${p.clips.length}`);
+    $("#d-clips").querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === c)));
+  }
   function fillDrawer(i) {
     const p = PROJECTS[i]; current = i;
-    $("#d-art").innerHTML = ART[p.art];
-    $("#d-meta").textContent = `${p.field}, ${p.year}`;
+    grid.querySelectorAll("video").forEach((v) => v.pause());
+    $("#d-clips").innerHTML = p.clips.length > 1
+      ? p.clips.map((_, c) => `<button type="button" aria-pressed="false">Clip ${c + 1}</button>`).join("") : "";
+    $("#d-clips").hidden = p.clips.length < 2;
+    showClip(p, 0);
+    $("#d-meta").textContent = meta(p);
     $("#d-title").textContent = p.name;
-    $("#d-problem").textContent = p.problem;
+    $("#d-what").textContent = p.what;
     $("#d-build").textContent = p.build;
-    $("#d-result").textContent = p.result;
+    $("#d-shows").textContent = p.shows;
     $("#d-tags").innerHTML = p.tags.map((t) => `<li>${esc(t)}</li>`).join("");
     drawer.scrollTop = 0;
   }
+  $("#d-clips").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const c = [...$("#d-clips").children].indexOf(b);
+    showClip(PROJECTS[current], c);
+    dVideo.play().catch(() => {});
+  });
   function openDrawer(i, from) {
     opener = from || null;
     fillDrawer(i);
@@ -86,6 +125,7 @@
     $("#d-close").focus();
   }
   function closeDrawer() {
+    dVideo.pause();
     drawer.hidden = true; scrim.hidden = true;
     document.body.style.overflow = "";
     if (opener) opener.focus();
@@ -98,7 +138,7 @@
     if (drawer.hidden) return;
     if (e.key === "Escape") closeDrawer();
     if (e.key === "Tab") {   // keep focus inside the drawer
-      const f = drawer.querySelectorAll("button, a[href]");
+      const f = drawer.querySelectorAll("button:not([hidden] *), a[href], video");
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }

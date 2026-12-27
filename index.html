@@ -41,7 +41,7 @@
           <a class="btn btn-line" href="#contact">Email Mapalo</a>
         </div>
         <dl class="facts">
-          <div><dt>Focus</dt><dd>Autonomous robots, embedded control, machine vision</dd></div>
+          <div><dt>Focus</dt><dd>Humanoid robots, mobile robots, robotics education</dd></div>
           <div><dt>Based in</dt><dd id="fact-location"></dd></div>
           <div><dt>Status</dt><dd id="fact-status"></dd></div>
         </dl>
@@ -189,13 +189,16 @@
   <div class="scrim" id="scrim" hidden></div>
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
     <button class="drawer-close btn btn-line btn-sm" id="d-close" type="button">Close</button>
-    <div class="drawer-art" id="d-art"></div>
+    <div class="drawer-media">
+      <video id="d-video" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="clips" id="d-clips" role="group" aria-label="Choose a clip"></div>
     <p class="drawer-meta" id="d-meta"></p>
     <h3 id="d-title"></h3>
     <dl class="case">
-      <div><dt>The problem</dt><dd id="d-problem"></dd></div>
-      <div><dt>The build</dt><dd id="d-build"></dd></div>
-      <div><dt>The result</dt><dd id="d-result"></dd></div>
+      <div><dt>What it is</dt><dd id="d-what"></dd></div>
+      <div><dt>How it's built</dt><dd id="d-build"></dd></div>
+      <div><dt>In the video</dt><dd id="d-shows"></dd></div>
     </dl>
     <ul class="tags" id="d-tags"></ul>
     <div class="drawer-nav">

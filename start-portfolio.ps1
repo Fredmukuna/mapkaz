@@ -8,7 +8,7 @@ Write-Host "Mapalo Kazembe portfolio is running at http://localhost:$port  (clos
 Start-Process "http://localhost:$port/"
 
 $types = @{ ".html"="text/html; charset=utf-8"; ".css"="text/css"; ".js"="application/javascript";
-            ".png"="image/png"; ".jpg"="image/jpeg"; ".svg"="image/svg+xml"; ".ico"="image/x-icon"; ".woff2"="font/woff2"; ".md"="text/plain" }
+            ".png"="image/png"; ".jpg"="image/jpeg"; ".svg"="image/svg+xml"; ".ico"="image/x-icon"; ".woff2"="font/woff2"; ".mp4"="video/mp4"; ".md"="text/plain" }
 
 while ($listener.IsListening) {
   $ctx = $listener.GetContext()

@@ -1,7 +1,8 @@
 /* ==========================================================
    EDIT THIS FILE to update the portfolio content.
-   Everything below is SAMPLE content — replace it with
-   Mapalo's real details before publishing.
+   Projects use Mapalo's real videos. Profile, email, links,
+   parts list and timeline are still SAMPLE content — replace
+   them with Mapalo's real details before publishing.
    ========================================================== */
 
 const PROFILE = {
@@ -16,126 +17,77 @@ const PROFILE = {
   ],
 };
 
-/* Line drawings for each project, in the same style as the hero arm.
-   S = line stroke, Y = brass fill. */
-const S = 'stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"';
-const Y = 'fill="var(--brass)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"';
-
-const ART = {
-  rover: `<svg viewBox="0 0 200 140" aria-hidden="true">
-    <rect x="40" y="58" width="120" height="38" rx="6" ${Y}/>
-    <rect x="86" y="34" width="28" height="24" rx="3" ${S}/>
-    <path d="M100 34V20M92 20h16" ${S}/>
-    <circle cx="62" cy="106" r="14" ${S}/><circle cx="62" cy="106" r="4" fill="var(--ink)"/>
-    <circle cx="138" cy="106" r="14" ${S}/><circle cx="138" cy="106" r="4" fill="var(--ink)"/>
-    <path d="M20 122h160" ${S} stroke-dasharray="6 6"/>
-    <path d="M114 46 L150 30 M114 46 L150 62" ${S} stroke-dasharray="3 5"/>
-  </svg>`,
-  arm: `<svg viewBox="0 0 200 140" aria-hidden="true">
-    <path d="M30 124h80" ${S}/><path d="M48 124 L56 108h28l8 16" fill="var(--ink)"/>
-    <path d="M70 108 L96 58" stroke="var(--ink)" stroke-width="16" stroke-linecap="round"/>
-    <path d="M70 108 L96 58" stroke="var(--brass)" stroke-width="10" stroke-linecap="round"/>
-    <path d="M96 58 L142 50" stroke="var(--ink)" stroke-width="13" stroke-linecap="round"/>
-    <path d="M96 58 L142 50" stroke="var(--brass)" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="96" cy="58" r="7" fill="var(--paper-hi)" stroke="var(--ink)" stroke-width="3"/>
-    <path d="M146 44 L160 44 M146 56 L160 56" ${S}/>
-    <rect x="150" y="92" width="20" height="20" ${S}/><rect x="176" y="92" width="14" height="20" ${Y}/>
-    <path d="M120 124h76" ${S} stroke-dasharray="6 6"/>
-  </svg>`,
-  humanoid: `<svg viewBox="0 0 200 140" aria-hidden="true">
-    <rect x="76" y="14" width="48" height="36" rx="8" ${Y}/>
-    <circle cx="91" cy="32" r="4" fill="var(--ink)"/><circle cx="109" cy="32" r="4" fill="var(--ink)"/>
-    <path d="M100 50v8" ${S}/>
-    <rect x="80" y="58" width="40" height="44" rx="6" ${S}/>
-    <path d="M80 66 L58 90 M120 66 L142 90" ${S}/>
-    <path d="M90 102v26M110 102v26" ${S}/>
-    <path d="M136 22 q10 8 0 16 M144 16 q16 14 0 28" ${S}/>
-  </svg>`,
-  iot: `<svg viewBox="0 0 200 140" aria-hidden="true">
-    <path d="M20 118 q40 -14 80 0 t80 0" ${S}/>
-    <rect x="44" y="70" width="22" height="32" rx="3" ${Y}/><path d="M55 102v18" ${S}/>
-    <rect x="134" y="70" width="22" height="32" rx="3" ${Y}/><path d="M145 102v18" ${S}/>
-    <path d="M100 48v60" ${S}/><rect x="90" y="38" width="20" height="12" ${S}/>
-    <path d="M86 28 q14 -12 28 0 M78 20 q22 -20 44 0" ${S}/>
-    <path d="M66 80 L90 50 M134 80 L110 50" ${S} stroke-dasharray="3 5"/>
-  </svg>`,
-  drone: `<svg viewBox="0 0 200 140" aria-hidden="true">
-    <rect x="80" y="52" width="40" height="22" rx="4" ${Y}/>
-    <path d="M80 58 L46 40 M120 58 L154 40 M80 68 L46 86 M120 68 L154 86" ${S}/>
-    <ellipse cx="46" cy="40" rx="24" ry="5" ${S}/><ellipse cx="154" cy="40" rx="24" ry="5" ${S}/>
-    <ellipse cx="46" cy="86" rx="24" ry="5" ${S}/><ellipse cx="154" cy="86" rx="24" ry="5" ${S}/>
-    <path d="M92 74 L70 126 M108 74 L130 126" ${S} stroke-dasharray="3 5"/>
-    <path d="M60 126h80" ${S}/>
-  </svg>`,
-  kit: `<svg viewBox="0 0 200 140" aria-hidden="true">
-    <path d="M100 18 L156 46 V100 L100 128 L44 100 V46Z" ${S}/>
-    <path d="M100 74 L156 46 M100 74V128 M100 74 L44 46" ${S}/>
-    <path d="M100 74 L156 46 V100 L100 128Z" fill="var(--brass)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="72" cy="80" r="6" ${S}/><circle cx="72" cy="104" r="3" fill="var(--ink)"/>
-  </svg>`,
-};
-
 /* "What I build" list. field must match one of FIELDS so a click can filter the projects. */
 const SERVICES = [
-  { label: "Autonomous robots", field: "Autonomous" },
-  { label: "Machine vision",    field: "Machine vision" },
-  { label: "Embedded systems",  field: "Embedded" },
+  { label: "Humanoid robots",    field: "Humanoid" },
+  { label: "Mobile robots",      field: "Mobile" },
+  { label: "Embedded systems",   field: "Embedded" },
   { label: "Robotics education", field: "Education" },
 ];
 
 /* The statement in the cocoa band */
-const STATEMENT = "I build robots for farms, factories and classrooms";
+const STATEMENT = "I build humanoids, rovers and robots that teach";
 
-const FIELDS = ["All", "Autonomous", "Machine vision", "Embedded", "Education"];
+const FIELDS = ["All", "Humanoid", "Mobile", "Embedded", "Education"];
 
+/* ----------------------------------------------------------
+   PROJECTS — Mapalo's own videos (media/ folder).
+   The descriptions were written from what the videos show.
+   Ask Mapalo to check names, materials and parts, and add years.
+   clips: one or more videos; the first clip's poster is the card image.
+   ---------------------------------------------------------- */
 const PROJECTS = [
   {
-    name: "Warehouse delivery rover", year: "2025", field: "Autonomous", art: "rover",
-    summary: "Self-driving rover that maps a building and carries small loads between stations.",
-    problem: "Staff were walking several kilometres a day moving small parts between workstations.",
-    build: "Welded aluminium chassis, LiDAR and wheel encoders, ROS 2 with Nav2 for mapping and path planning, and a charging dock it finds by itself.",
-    result: "Runs a full shift indoors, steers around people, and returns to charge when its battery is low.",
-    tags: ["ROS 2", "LiDAR", "SLAM", "Python"],
+    name: "Life-size humanoid robot", field: "Humanoid", year: "",
+    summary: "A full-body humanoid that stands on its own feet and moves its arms with servo motors.",
+    what: "A standing humanoid robot with a head, torso, arms with hands, and legs.",
+    build: "The frame is cut from white sheet material and joined with rivets. Servos at the shoulders and elbows drive the arms, with the wiring routed through the torso.",
+    shows: "The robot lifts both arms out to the sides and swings them forward and back.",
+    tags: ["Servo motors", "Mechanical design", "Humanoid"],
+    clips: [{ src: "media/humanoid.mp4", poster: "media/humanoid.jpg" }],
   },
   {
-    name: "Vision-guided sorting arm", year: "2024", field: "Machine vision", art: "arm",
-    summary: "Five-axis arm that recognises items on a conveyor and sorts them into bins.",
-    problem: "Sorting produce by hand was slow and the grading was inconsistent between shifts.",
-    build: "3D-printed five-axis arm with inverse kinematics written in Python, plus an object-detection model trained on photos taken on site.",
-    result: "Sorts items in real time at a fraction of the cost of a commercial arm.",
-    tags: ["OpenCV", "YOLO", "Inverse kinematics", "3D printing"],
+    name: "Servo-arm robot torso", field: "Embedded", year: "",
+    summary: "Two jointed arms on a round body, driven by an Arduino and servo motors.",
+    what: "An upper-body robot: a round translucent body with two long arms and three-finger hands.",
+    build: "An Arduino and the servo wiring sit inside the body. Each arm is made of riveted white links with servos at the shoulder and elbow.",
+    shows: "The arms reach forward and the hands swing, then the camera looks inside at the Arduino and wiring.",
+    tags: ["Arduino", "Servo motors", "Wiring"],
+    clips: [{ src: "media/torso.mp4", poster: "media/torso.jpg" }],
   },
   {
-    name: "Humanoid event guide", year: "2025", field: "Autonomous", art: "humanoid",
-    summary: "Humanoid robot that greets visitors, answers questions and points them the right way.",
-    problem: "Exhibitions needed a guide that could talk to hundreds of visitors a day without tiring.",
-    build: "Servo-driven head and arms, face tracking so it looks at whoever is speaking, speech recognition and a conversational back end.",
-    result: "Worked full days at public events and drew crowds to the stand.",
-    tags: ["Speech recognition", "Face tracking", "Raspberry Pi", "C++"],
+    name: "Robot head with moving neck", field: "Humanoid", year: "",
+    summary: "A white robot head on a motorised neck that turns and tilts.",
+    what: "A robot head and neck, a step towards a humanoid that can look around.",
+    build: "A white head shell mounted on a black neck mechanism, wired to control boards on the workbench.",
+    shows: "The head turns and tilts as if looking around the room.",
+    tags: ["Servo motors", "Animatronics", "Electronics"],
+    clips: [{ src: "media/head.mp4", poster: "media/head.jpg" }],
   },
   {
-    name: "Smart farm sensor network", year: "2023", field: "Embedded", art: "iot",
-    summary: "Solar-powered soil and weather sensors that text farmers when a field needs water.",
-    problem: "Small farms lost crops because there was no easy way to tell when fields were too dry.",
-    build: "Custom PCB around an ESP32, LoRa radio to a single gateway, solar charging, and a simple dashboard.",
-    result: "Farmers get an SMS when to irrigate, which saves water and protects yields.",
-    tags: ["ESP32", "LoRa", "PCB design", "MQTT"],
+    name: "Cup-carrying gripper rover", field: "Mobile", year: "",
+    summary: "A LEGO SPIKE robot that drives to a cup, grips it with a claw and carries it along a taped route.",
+    what: "A small wheeled robot with a two-jaw claw at the front for picking up and moving objects.",
+    build: "Built on a LEGO Education SPIKE hub with two drive wheels and a motorised claw.",
+    shows: "Clip 1: the rover grips a cup and carries it along the floor markings. Clip 2: it drives across the room to collect another cup.",
+    tags: ["LEGO SPIKE", "Gripper", "Programming"],
+    clips: [
+      { src: "media/rover-1.mp4", poster: "media/rover-1.jpg" },
+      { src: "media/rover-2.mp4", poster: "media/rover-2.jpg" },
+    ],
   },
   {
-    name: "Crop inspection drone", year: "2024", field: "Machine vision", art: "drone",
-    summary: "Quadcopter that flies set routes and flags stressed crops from the air.",
-    problem: "Walking large fields to check plant health took days, so problems were found late.",
-    build: "PX4 flight controller with waypoint missions, a downward camera, and a plant-health model run after each flight.",
-    result: "One flight produces a field map with the problem areas marked.",
-    tags: ["PX4", "Computer vision", "Mapping"],
-  },
-  {
-    name: "Low-cost robotics kit", year: "2023", field: "Education", art: "kit",
-    summary: "Affordable modular robot kit and lesson plan for school robotics clubs.",
-    problem: "Imported robotics kits cost more than most schools can spend.",
-    build: "Kit made from local and 3D-printed parts, with lessons that go from first wiring to a line-following robot.",
-    result: "Students build a working robot in their first session.",
-    tags: ["Arduino", "3D printing", "Curriculum"],
+    name: "Dancing LEGO robot", field: "Education", year: "",
+    summary: "A LEGO SPIKE character with a sensor face and LED display that waves its arms and moves its legs.",
+    what: "A robot character built to show students how motors, linkages and code make movement.",
+    build: "A SPIKE hub in the base drives the arm and leg linkages. The ultrasonic sensor forms the face and the hub's light matrix shows an expression.",
+    shows: "Three clips of the robot dancing: arms waving, legs stepping, and a close-up of its face.",
+    tags: ["LEGO SPIKE", "Linkages", "STEM"],
+    clips: [
+      { src: "media/dancer-2.mp4", poster: "media/dancer-2.jpg" },
+      { src: "media/dancer-1.mp4", poster: "media/dancer-1.jpg" },
+      { src: "media/dancer-3.mp4", poster: "media/dancer-3.jpg" },
+    ],
   },
 ];
 
