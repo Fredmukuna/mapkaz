@@ -115,6 +115,25 @@
       </div>
     </section>
 
+    <!-- 3D animation made in Blender -->
+    <section class="block motion" id="motion" aria-labelledby="motion-h">
+      <div class="block-head">
+        <h2 id="motion-h">Pick and place in 3D</h2>
+        <p class="block-note">A six-axis arm modelled and animated in Blender. It reaches down, grips a part, carries it round the base and mounts it in a fixture, then brings it back.</p>
+      </div>
+      <figure class="motion-frame">
+        <video id="motion-video" muted loop playsinline preload="metadata" poster="media/arm-3d.jpg" aria-label="3D animation of a robotic arm picking up a part and mounting it in a fixture">
+          <source src="media/arm-3d.mp4" type="video/mp4">
+        </video>
+        <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Pause</button>
+      </figure>
+      <dl class="motion-facts">
+        <div><dt>Made in</dt><dd>Blender</dd></div>
+        <div><dt>Joints</dt><dd>Six axes and a two-finger gripper</dd></div>
+        <div><dt>Motion</dt><dd>Inverse kinematics solved for every frame</dd></div>
+      </dl>
+    </section>
+
     <!-- Projects: grid + case study drawer -->
     <section class="block" id="projects" aria-labelledby="projects-h">
       <div class="block-head">

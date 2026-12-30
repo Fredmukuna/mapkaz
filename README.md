@@ -42,10 +42,19 @@ fonts/                Anton and Archivo (SIL Open Font License)
 js/data.js            content: edit this
 js/arm.js             interactive robot arm
 js/main.js            rendering, filters, project panel with video, contact form
-media/                project videos (MP4) and poster images
+media/                project videos (MP4), poster images and the 3D animation
+blender/              Blender scene and scripts for the 3D animation
 start-portfolio.bat   Windows launcher for localhost
 start-portfolio.ps1
 ```
+
+## 3D animation
+
+The "Pick and place in 3D" section plays `media/arm-3d.mp4`, a looping 21-second animation of a six-axis robotic arm made in Blender 5.1. The arm reaches down, grips a part, carries it round its base, mounts it in a fixture, and then brings it back.
+
+- `blender/robotic_arm.blend`: the scene. Every joint is its own pivot (J1 waist to J6 tool flange, plus each finger), so you can pose it.
+- `blender/build.py`: rebuilds the whole scene and animation from scratch (`blender --background --python blender/build.py`, or `python build.py` with the `bpy` module). The arm's joint angles are solved with inverse kinematics for every frame.
+- `blender/render_all.py`: renders the 500 frames with Cycles. Encode them with `ffmpeg -framerate 24 -i frames/f_%04d.jpg -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart media/arm-3d.mp4`.
 
 ## Features
 

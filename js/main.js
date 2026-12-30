@@ -193,6 +193,21 @@
     $("#form-status").textContent = "Your email app should open with the message ready to send.";
   });
 
+  /* ---------- 3D animation: plays when on screen, pausable ---------- */
+  const mv = $("#motion-video"), mt = $("#motion-toggle");
+  if (mv && mt) {
+    let userPaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const setLabel = () => { const paused = mv.paused; mt.textContent = paused ? "Play" : "Pause"; mt.setAttribute("aria-pressed", String(paused)); };
+    mv.addEventListener("play", setLabel); mv.addEventListener("pause", setLabel);
+    mt.addEventListener("click", () => {
+      if (mv.paused) { userPaused = false; mv.play().catch(() => {}); } else { userPaused = true; mv.pause(); }
+    });
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !userPaused) mv.play().catch(() => {}); else if (!en.isIntersecting) mv.pause();
+    }, { threshold: 0.35 }).observe(mv);
+    setLabel();
+  }
+
   /* ---------- Current section in nav ---------- */
   const navLinks = [...document.querySelectorAll("#nav-list a:not(.nav-cta)")];
   const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
